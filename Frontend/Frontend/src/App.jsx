@@ -4,7 +4,7 @@ const App = () => {
   const [notes, setNotes] = useState([])
   console.log("hello integration")
   function fetchNotes(){
-    axios.get("http://localhost:3000/api/notes").then((res)=>{
+    axios.get("https://day-8-63sm.onrender.com//api/notes").then((res)=>{
   setNotes(res.data.notes);
 })
   }
@@ -16,7 +16,7 @@ fetchNotes();
     const title=e.target.title.value
      const description=e.target.description.value
      console.log(title,description)
-    axios.post("http://localhost:3000/api/notes",{
+    axios.post("https://day-8-63sm.onrender.com//api/notes",{
       title:title,
       description:description
 
@@ -26,14 +26,14 @@ fetchNotes()
     })
   }
   function deleteHandler(noteId){
-    axios.delete("http://localhost:3000/api/notes/"+noteId)
+    axios.delete("https://day-8-63sm.onrender.com//api/notes/"+noteId)
     .then(res=>{
       console.log(res.data)
       fetchNotes()
     })
   }
   function updateHandler(noteId){
-    axios.patch("http://localhost:3000/api/notes/"+noteId,{description:"updated Description"})
+    axios.patch("https://day-8-63sm.onrender.com//api/notes/"+noteId,{description:"updated Description"})
     .then(res=>{
       console.log(res.data)
       fetchNotes()
